@@ -1,7 +1,7 @@
 import sys
 
 
-def parse_args(args):
+def parse_args(args: list[str]) -> dict[str, int]:
     """Parse les arguments 'nom:quantite' et renvoie un dictionnaire."""
     inventory = {}
     for arg in args:
@@ -22,7 +22,7 @@ def parse_args(args):
     return inventory
 
 
-def main():
+def main() -> None:
     print("=== Inventory System Analysis ===")
     inventory = parse_args(sys.argv[1:])
     print(f"Got inventory: {inventory}")
@@ -32,6 +32,9 @@ def main():
 
     total = sum(inventory.values())
     print(f"Total quantity of the {len(items)} items: {total}")
+    if len(items) == 0:
+        print("No items provided. Please put valid input.")
+        return
 
     for name in items:
         percent = round(inventory[name] / total * 100, 1)
